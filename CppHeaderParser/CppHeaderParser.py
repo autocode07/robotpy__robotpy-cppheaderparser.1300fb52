@@ -2552,7 +2552,7 @@ class CppHeader(_CppHeader):
 
     def __init__(self, headerFileName, argType="file", encoding=None, **kwargs):
         """Create the parsed C++ header file parse tree
-        
+    
         headerFileName - Name of the file to parse OR actual file contents (depends on argType)
         argType - Indicates how to interpret headerFileName as a file string or file name
         kwargs - Supports the following keywords
@@ -2674,9 +2674,7 @@ class CppHeader(_CppHeader):
                 )  # Keep line numbers the same
                 headerFileStr = (
                     headerFileStr[: tslice[0]]
-                    + newlines
                     + " "
-                    + template_symbol
                     + " "
                     + headerFileStr[tslice[1] + 1 :]
                 )
