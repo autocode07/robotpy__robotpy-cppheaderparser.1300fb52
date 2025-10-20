@@ -855,6 +855,16 @@ class CppUnion(CppClass):
 
 
 class _CppMethod(dict):
+
+    def _params_helper2(self, params):
+        for p in params:
+            p["method"] = self  # save reference in variable to parent method
+            if "::" in p["type"]:
+                ns = p["type"].split("::")[0]
+                if ns not in Resolver.NAMESPACES and ns in Resolver.CLASSES:
+                    p["type"] = self["namespace"] + p["type"]
+            else:
+                p["namespace"] = self["namespace"]
     def _params_helper1(self, stack):
         # deal with "throw" keyword
         if "throw" in stack:
@@ -905,16 +915,6 @@ class _CppMethod(dict):
             return stack  # safe to return, no defaults that init a class
 
         return stack
-
-    def _params_helper2(self, params):
-        for p in params:
-            p["method"] = self  # save reference in variable to parent method
-            if "::" in p["type"]:
-                ns = p["type"].split("::")[0]
-                if ns not in Resolver.NAMESPACES and ns in Resolver.CLASSES:
-                    p["type"] = self["namespace"] + p["type"]
-            else:
-                p["namespace"] = self["namespace"]
 
 
 class CppMethod(_CppMethod):
