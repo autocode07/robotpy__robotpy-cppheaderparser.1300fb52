@@ -2547,8 +2547,8 @@ class CppHeader(_CppHeader):
     IGNORE_NAMES = "__extension__".split()
 
     def show(self):
-        for className in list(self.classes.keys()):
-            self.classes[className].show()
+        """Convert class to a string"""
+        print(self)
 
     def __init__(self, headerFileName, argType="file", encoding=None, **kwargs):
         """Create the parsed C++ header file parse tree
