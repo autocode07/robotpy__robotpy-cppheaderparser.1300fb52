@@ -855,56 +855,6 @@ class CppUnion(CppClass):
 
 
 class _CppMethod(dict):
-    def _params_helper1(self, stack):
-        # deal with "throw" keyword
-        if "throw" in stack:
-            stack = stack[: stack.index("throw")]
-
-        ## remove GCC keyword __attribute__(...) and preserve returns ##
-        cleaned = []
-        hit = False
-        hitOpen = 0
-        hitClose = 0
-        for a in stack:
-            if a == "__attribute__":
-                hit = True
-            if hit:
-                if a == "(":
-                    hitOpen += 1
-                elif a == ")":
-                    hitClose += 1
-                if a == ")" and hitOpen == hitClose:
-                    hit = False
-            else:
-                cleaned.append(a)
-        stack = cleaned
-
-        # also deal with attribute((const)) function prefix #
-        # TODO this needs to be better #
-        if len(stack) > 5:
-            a = "".join(stack)
-            if a.startswith("((__const__))"):
-                stack = stack[5:]
-            elif a.startswith("__attribute__((__const__))"):
-                stack = stack[6:]
-
-        stack = stack[stack.index("(") + 1 :]
-        if not stack:
-            return []
-        if (
-            len(stack) >= 3 and stack[0] == ")" and stack[1] == ":"
-        ):  # is this always a constructor?
-            self["constructor"] = True
-            return []
-
-        stack.reverse()
-        _end_ = stack.index(")")
-        stack.reverse()
-        stack = stack[: len(stack) - (_end_ + 1)]
-        if "(" not in stack:
-            return stack  # safe to return, no defaults that init a class
-
-        return stack
 
     def _params_helper2(self, params):
         for p in params:
