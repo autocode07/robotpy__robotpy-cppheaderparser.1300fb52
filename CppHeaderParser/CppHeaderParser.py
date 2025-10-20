@@ -553,10 +553,10 @@ class CppClass(dict):
                     elif name == ":" and new_nameStack[-1].endswith(":"):
                         new_nameStack[-1] += name
                     elif new_nameStack[-1].endswith("::"):
+                        new_nameStack.append(name)
+                    else:
                         new_nameStack[-2] += new_nameStack[-1] + name
                         del new_nameStack[-1]
-                    else:
-                        new_nameStack.append(name)
                 trace_print(
                     "Convert from namestack\n %s\nto\n%s" % (nameStack, new_nameStack)
                 )
