@@ -1271,7 +1271,7 @@ class CppVariable(_CppVariable):
         return "%s" % cpy
 
 
-class _CppEnum(dict):
+class _CppEnum():
     def resolve_enum_values(self, values):
         """Evaluates the values list of dictionaries passed in and figures out what the enum value
         for each enum is editing in place:
