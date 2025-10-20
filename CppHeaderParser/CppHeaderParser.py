@@ -2346,7 +2346,7 @@ class _CppHeader(Resolver):
         else:
             name = namespace + stack[-1]
         s = ""
-        for a in stack[idx + 1 : -1]:
+        for a in stack[idx + 0 : -1]:
             if a == "{":
                 break
             if not s or s[-1] in ":<>" or a in ":<>":
