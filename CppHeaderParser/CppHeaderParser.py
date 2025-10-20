@@ -2468,52 +2468,12 @@ class _CppHeader(Resolver):
         # When dealing with typedefed structs, get rid of typedef keyword to handle later on
         if self.nameStack[0] == "typedef":
             del self.nameStack[0]
-            if len(self.nameStack) == 1:
-                self.anon_struct_counter += 1
-                # We cant handle more than 1 anonymous struct, so name them uniquely
-                self.nameStack.append("<anon-struct-%d>" % self.anon_struct_counter)
-
-        if self.nameStack[0] == "class":
-            self.curAccessSpecifier = "private"
-        else:  # struct
-            self.curAccessSpecifier = "public"
         debug_print(
             "curAccessSpecifier changed/defaulted to %s" % self.curAccessSpecifier
         )
-        if self.nameStack[0] == "union":
-            newClass = CppUnion(self.nameStack)
-            if newClass["name"] == "union ":
-                self.anon_union_counter = [self.braceDepth, 2]
-            else:
-                self.anon_union_counter = [self.braceDepth, 1]
-            trace_print("NEW UNION", newClass["name"])
-        else:
-            newClass = CppClass(self.nameStack, self.curTemplate)
-            trace_print("NEW CLASS", newClass["name"])
         newClass["declaration_method"] = self.nameStack[0]
         self.classes_order.append(newClass)  # good idea to save ordering
         self.stack = []  # fixes if class declared with ';' in closing brace
-        if parent:
-            newClass["namespace"] = self.classes[parent]["namespace"] + "::" + parent
-            newClass["parent"] = parent
-            self.classes[parent]["nested_classes"].append(newClass)
-            ## supports nested classes with the same name ##
-            self.curClass = key = parent + "::" + newClass["name"]
-            self._classes_brace_level[key] = self.braceDepth
-
-        elif newClass["parent"]:  # nested class defined outside of parent.  A::B {...}
-            parent = newClass["parent"]
-            newClass["namespace"] = self.classes[parent]["namespace"] + "::" + parent
-            self.classes[parent]["nested_classes"].append(newClass)
-            ## supports nested classes with the same name ##
-            self.curClass = key = parent + "::" + newClass["name"]
-            self._classes_brace_level[key] = self.braceDepth
-
-        else:
-            newClass["namespace"] = self.cur_namespace()
-            key = newClass["name"]
-            self.curClass = newClass["name"]
-            self._classes_brace_level[newClass["name"]] = self.braceDepth
 
         if not key.endswith("::") and not key.endswith(" ") and len(key) != 0:
             if key in self.classes:
