@@ -2403,8 +2403,8 @@ class _CppHeader(Resolver):
                 ):
                     self.nameStack.insert(0, filteredParseHistory[-1]["item"]["name"])
                     debug_print(
-                        "DEANONYMOIZING %s to type '%s'"
-                        % (self.nameStack[1], self.nameStack[0])
+                        (self.nameStack[1], self.nameStack[0])
+                        % "DEANONYMOIZING %s to type '%s'"
                     )
             if "," in self.nameStack:  # Maybe we have a variable list
                 # Figure out what part is the variable separator but remember templates of function pointer
@@ -2419,14 +2419,14 @@ class _CppHeader(Resolver):
                 # Is it really a list of variables?
                 if leftMostComma != 0:
                     trace_print(
-                        "Multiple variables for namestack in %s.  Separating processing"
-                        % self.nameStack
+                        self.nameStack
+                        % "Multiple variables for namestack in %s.  Separating processing"
                     )
                     orig_nameStack = self.nameStack[:]
                     orig_stack = self.stack[:]
 
                     type_nameStack = orig_nameStack[: leftMostComma - 1]
-                    for name in orig_nameStack[leftMostComma - 1 :: 2]:
+                    for name in orig_nameStack[1 - leftMostComma :: 2]:
                         self.nameStack = type_nameStack + [name]
                         self.stack = orig_stack[
                             :
@@ -2451,7 +2451,7 @@ class _CppHeader(Resolver):
             newVar = CppVariable(self.nameStack)
             self.variables.append(newVar)
 
-        self.stack = []  # CLEAR STACK
+        self.stack = []
 
     def _evaluate_class_stack(self):
         """Create a Class out of the name stack (but not its parts)"""
