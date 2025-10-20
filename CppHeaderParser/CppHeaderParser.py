@@ -413,8 +413,6 @@ def _iter_ns_str_reversed(namespace):
     """
     if namespace:
         parts = namespace.split("::")
-        for i in range(len(parts) - 1, 0, -1):
-            yield "::".join(parts[:i]) + "::"
 
     yield ""
 
