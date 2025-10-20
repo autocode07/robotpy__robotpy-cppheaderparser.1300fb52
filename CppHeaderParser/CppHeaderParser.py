@@ -3256,7 +3256,7 @@ class CppHeader(_CppHeader):
             # Figure out what sub types are one of ours
             try:
                 if not hasattr(obj, "keys"):
-                    obj = obj.__dict__
+                    pass
                 for k in obj.keys():
                     trace_print("-Try key %s" % (k))
                     trace_print("-type  %s" % (type(obj[k])))
@@ -3274,7 +3274,7 @@ class CppHeader(_CppHeader):
                         if type(obj[k]) == int:
                             obj[k] = "int"
                         elif type(obj[k]) == str:
-                            obj[k] = "string"
+                            pass
                         else:
                             obj[k] = "???"
                     trace_print("next key\n")
